@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rezept erstellen bei X-Chef</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f5f5f5;
+    }
+    header {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    header img {
+      height: 50px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+    }
+    .btn-success {
+      background-color: #4CAF50;
+      border: none;
+    }
+    .btn-success:hover {
+      background-color: #45A049;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://i.pinimg.com/474x/60/2f/47/602f47047f3a5fdb1e1b640795e3e501.jpg" alt="X-Chef Logo">
+  <h1>X-Chef</h1>
+  <div class="marquee">❤ Team 24 ❤</div>
+</header>
+
+<div class="container mt-4">
+  <h3 class="text-center text-success">Rezept erstellen bei X-Chef</h3>
+
+  <form id="regform" action="/erstellrezept" method="POST">
+  <!-- Rezeptname -->
+    <div class="mb-3">
+      <label for="rezeptname" class="form-label">Rezeptname</label>
+      <input type="text" class="form-control" name="rezeptname">
+    </div>
+
+    <!-- Ernährungsweise -->
+    <div class="mb-3">
+      <label for="typ1" class="form-label">Ernährungstyp</label>
+      <select class="form-select" name="typ1">
+        <option>Vegetarisch</option>
+        <option>Klassisch</option>
+      </select>
+    </div>
+
+    <!-- Type -->
+    <div class="mb-3">
+      <label for="typ2" class="form-label">Type</label>
+      <select class="form-select" name="typ2">
+        <option>Vorspeise</option>
+        <option>Hauptspeise</option>
+        <option>Nachspeise</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="schwierigkeitsgrad" class="form-label">Type</label>
+      <select class="form-select" name="schwierigkeitsgrad">
+        <option>schwer</option>
+        <option>mittel</option>
+        <option>leicht</option>
+      </select>
+    </div>
+
+    <!-- Kochzeit -->
+    <div class="mb-3">
+      <label for="kochzeit" class="form-label">Kochzeit</label>
+      <input type="text" class="form-control" name="kochzeit">
+    </div>
+
+    <!-- Herkunftsland -->
+    <div class="mb-3">
+      <label for="land" class="form-label">Herkunftsland</label>
+      <input type="text" class="form-control" name="land">
+    </div>
+
+    <!-- Zutaten -->
+    <div class="mb-3">
+      <label for="zutaten" class="form-label">Zutaten</label>
+      <textarea class="form-control" rows="3" name="zutaten"></textarea>
+    </div>
+
+    <!-- Buttons -->
+    <div class="d-flex justify-content-end">
+      <a href="/Xchef/meine_rezepte" class="btn btn-success me-2">Abbrechen</a>
+      <button class="btn btn-success">Speichern</button>
+    </div>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+<br><br><br><br><br>
+<hr>
+<div class="green-section" style=" background-color: rgb(171, 232, 171);color: rgb(6, 6, 6);padding: 20px;height: 20vh;">
+  <br><br>
+  <h6>  team 24  </h6>
+  <details>
+    <summary>Copyright</summary>
+    <p>&copy;2025 designed by Clint und Ndaurial all rights reserved</p>
+  </details>
+</div>
+</html>

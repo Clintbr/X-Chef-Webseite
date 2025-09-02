@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mehr Informationen</title>
+  <script src="https://kit.fontawesome.com/d4396692bf.js" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .container {
+      margin-top: 20px;
+    }
+    .card {
+      border-radius: 10px;
+      position: relative;
+    }
+    .profile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #6c757d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<nav style="background-color: #4CAF50;" class="navbar navbar-expand-lg navbar-light">
+  <a href="/Xchef/startseite" class="btn mb-3" style="background-color: #4CAF50;"><i class="fas fa-home"></i> Zur Startseite</a>
+</nav>
+
+<br>
+<!-- Bewertung -->
+<div class="d-flex justify-content-between align-items-center mt-2">
+  <h2 class="text-center" style="background-color: #4CAF50; width: 50%; margin: auto;">{{rezeptinf.rezept_name}}  &nbsp;
+    {{#if canUpdate}}
+    <i class="fas fa-edit text-primary ms-2" data-bs-toggle="collapse" data-bs-target="#editRezeptname"></i>
+    {{/if}}
+  </h2>
+
+
+  <div class="collapse" id="editRezeptname">
+    <form action="/updaterezepte/rezept_name/{{rezeptinf.rezept_id}}" method="POST">
+      <input type="text" class="form-control mt-2" value="{{rezeptinf.rezept_name}}" name="rezept_name">
+      <button class="btn btn-success btn-sm mt-2">Speichern</button>
+    </form>
+    <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#editRezeptname">Abbrechen</button>
+  </div>
+</div>
+
+
+
+<div class="container mt-4">
+  <!-- Button zum Ein-/Ausklappen -->
+  <button class="btn" style="background-color: #4CAF50;" type="button" data-bs-toggle="collapse" data-bs-target="#bewertungForm">
+    <i class="fa-solid fa-comment"></i> Kommentieren
+  </button>
+
+  <button class="btn" style="background-color: #4CAF50; " type="button" data-bs-toggle="collapse" data-bs-target="#bewertungForm2">
+    <i class="fas fa-star"></i>Bewerten
+  </button>
+  {{#if canUpdate}}
+  <span style="color: white;">
+  <button class="btn"  type="button" style="background-color: rgb(216, 74, 74);"> <a class="dropdown-item text-light" href="/delete/rezept/{{rezeptinf.rezept_id}}/{{rezeptinf.rezept_id}}" ><i class="fas fa-trash"></i> Rezept löschen</a></button>
+  </span>
+  {{/if}}
+
+
+
+
+
+
+
+  <!-- Einklappbares Formular -->
+  <div class="collapse mt-3" id="bewertungForm">
+    <div class="card card-body">
+      <form action="/kommentieren/{{rezeptinf.rezept_id}}" method="POST">
+        <!-- Kommentar-Feld -->
+        <label for="kommentar" class="form-label mt-2">Kommentar:</label>
+        <textarea id="kommentar1" name="kommentar" class="form-control" rows="3" placeholder="Ihr Kommentar..."></textarea>
+
+        <!-- Absenden-Button -->
+        <button type="submit" class="btn btn-success mt-3"><i class="fas fa-paper-plane"></i> Absenden</button>
+        </form>
+    </div>
+  </div>
+
+  <div class="collapse mt-3" id="bewertungForm2">
+    <div class="card card-body">
+      <form action="/bewerten/{{rezeptinf.rezept_id}}" method="POST">
+        <!-- Bewertungsfeld (1 bis 5) -->
+        <label for="bewertung" class="form-label">Bewertung (1-5):</label>
+        <input type="number" id="bewertung1" name="bewertung" class="form-control" min="1" max="5" required>
+
+        <!-- Absenden-Button -->
+        <button type="submit" class="btn btn-success mt-3"><i class="fas fa-paper-plane"></i> Absenden</button>
+        <button class="btn mt-3"  type="button" style="background-color: rgb(216, 74, 74);"> <a class="dropdown-item text-light" href="/deletebewertung/{{rezeptinf.rezept_id}}" ><i class="fas fa-trash"></i> Bewertung löschen</a></button>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="container mt-4">
+    <div class="row">
+      <!-- Rezept-Information -->
+      <div class="col-md-6">
+        <div class="card p-3 position-relative">
+          <!-- Badge Container mit Bearbeitungsoption -->
+
+          <div class="badge-container position-absolute top-3 start-3 p-2">
+            <span class="badge bg-success" id="badgeVegetarisch">{{rezeptinf.typ1}}</span>
+            <span class="badge bg-primary mt-1" id="badgeHauptspeise">{{rezeptinf.typ2}}</span>
+            {{#if canUpdate}}
+            <i class="fas fa-edit text-primary ms-2" data-bs-toggle="collapse" data-bs-target="#editBadges"></i>
+            {{/if}}
+          </div>
+          <!--yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-->
+          <div class="collapse" id="editBadges">
+            <form action="/updaterezepte/typ/{{rezeptinf.rezept_id}}" method="POST">
+              <div class="mt-5">
+                <label for="vegetarischInput" class="form-label">Ernährungstyp</label>
+                <select class="form-select" name="typ1">
+                  <option>Vegetarisch</option>
+                  <option>Klassisch</option>
+                </select>
+              </div>
+              <div class="mt-2">
+                <label for="hauptspeiseInput" class="form-label">Type</label>
+                <select class="form-select" name="typ2">
+                  <option>Vorspeise</option>
+                  <option>Hauptspeise</option>
+                  <option>Nachspeise</option>
+                </select>
+              </div>
+              <button class="btn btn-success btn-sm mt-2" type="submit">Speichern</button>
+            </form>
+            <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#editBadges">Abbrechen</button>
+          </div>
+
+          <script>
+            function updateBadges() {
+              // Werte aus den Eingabefeldern holen
+              const vegetarischText = document.getElementById('vegetarischInput').value;
+              const hauptspeiseText = document.getElementById('hauptspeiseInput').value;
+
+              // Text der Badges aktualisieren
+              document.getElementById('badgeVegetarisch').textContent = vegetarischText;
+              document.getElementById('badgeHauptspeise').textContent = hauptspeiseText;
+
+              // Bearbeitung schließen
+              document.querySelector('[data-bs-toggle="collapse"][data-bs-target="#editBadges"]').click();
+            }
+          </script>
+
+
+
+
+          <img src="https://www.howtocook.recipes/wp-content/uploads/2021/05/Ratatouille-recipe-500x500.jpg" class="img-fluid" alt="Bild des Rezepts">
+
+          <!-- Herstellername -->
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <h5 class="card-title mb-0">Herstellername:{{rezeptinf.nutzername}}</h5>
+          </div>
+
+          <!-- Bewertung -->
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <p class="text-warning mb-0">&#973{{rezeptinf.bewertung1}};&#973{{rezeptinf.bewertung2}};&#973{{rezeptinf.bewertung3}};&#973{{rezeptinf.bewertung4}};&#973{{rezeptinf.bewertung5}}; ({{rezeptinf.bewertung}}/5)</p>
+          </div>
+
+          <!-- Zutaten -->
+          <h5>Zutaten
+            {{#if canUpdate}}
+            <i class="fas fa-edit text-primary ms-2" data-bs-toggle="collapse" data-bs-target="#editZutaten"></i>
+            {{/if}}
+          </h5>
+          <div>
+            <p>{{rezeptinf.zutaten}}</p>
+          </div>
+          <div class="collapse" id="editZutaten">
+            <form action="/updaterezepte/zutaten/{{rezeptinf.rezept_id}}" method="POST">
+              <textarea class="form-control mt-2" name="zutaten">{{rezeptinf.zutaten}}</textarea>
+              <button class="btn btn-success btn-sm mt-2">Speichern</button>
+            </form>
+            <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#editZutaten">Abbrechen</button>
+          </div>
+
+          <!-- Kochzeit -->
+          <h5>
+            <strong>⏱ Kochzeit:</strong> {{rezeptinf.kochzeit}} Minuten
+            {{#if canUpdate}}
+            <i class="fas fa-edit text-primary ms-2" data-bs-toggle="collapse" data-bs-target="#editKochzeit"></i>
+            {{/if}}
+          </h5>
+          <div class="collapse" id="editKochzeit">
+            <form action="/updaterezepte/kochzeit/{{rezeptinf.rezept_id}}" method="POST">
+              <input type="number" class="form-control mt-2" name="kochzeit" value="{{rezeptinf.kochzeit}}">
+              <button class="btn btn-success btn-sm mt-2">Speichern</button>
+            </form>
+            <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#editKochzeit">Abbrechen</button>
+          </div>
+          <!-- Schwierigkeitsgrad -->
+          <h5>
+            <strong>Schwierigkeitsgrad:</strong> {{rezeptinf.schwierigkeitsgrad}}
+            {{#if canUpdate}}
+            <i class="fas fa-edit text-primary ms-2" data-bs-toggle="collapse" data-bs-target="#editSchwierigkeitsgrad"></i>
+            {{/if}}
+          </h5>
+
+          <div class="collapse" id="editSchwierigkeitsgrad">
+            <form action="/updaterezepte/schwierigkeitsgrad/{{rezeptinf.rezept_id}}" method="POST">
+              <div class="mt-5">
+                <label for="vegetarischInput" class="form-label">Schwierigkeitsgrad</label>
+                <select class="form-select" name="schwierigkeitsgrad">
+                  <option>schwer</option>
+                  <option>mittel</option>
+                  <option>leicht</option>
+                </select>
+              </div>
+              <button class="btn btn-success btn-sm mt-2">Speichern</button>
+            </form>
+            <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#editSchwierigkeitsgrad">Abbrechen</button>
+          </div>
+
+          <!-- Herkunftsland -->
+          <h5>
+            <strong>Herkunftsland:</strong> {{rezeptinf.land}}
+            {{#if canUpdate}}
+            <i class="fas fa-edit text-primary ms-2" data-bs-toggle="collapse" data-bs-target="#editLand"></i>
+            {{/if}}
+          </h5>
+          <div class="collapse" id="editLand">
+            <form action="/updaterezepte/land/{{rezeptinf.rezept_id}}" method="POST">
+              <input type="text" class="form-control mt-2" name="land" value="{{rezeptinf.land}}">
+              <button class="btn btn-success btn-sm mt-2">Speichern</button>
+            </form>
+            <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="collapse" data-bs-target="#editLand">Abbrechen</button>
+          </div>
+          <h5><strong>Erstelltdatum:</strong> {{rezeptinf.erstelldatum}}</h5>
+
+        </div>
+      </div>
+
+
+
+
+      <!-- Reviews Section -->
+      <div class="col-md-6">
+        <!-- Review Card -->
+        {{#each comment}}
+        <div class="card p-3 mb-3">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+              <div class="profile-icon" style="background-color: #4CAF50;">{{this.initial}}</div>
+              <h6 class="ms-2">{{this.nutzername}}</h6>
+            </div>
+
+            <!-- Dropdown Menu -->
+            <div class="dropdown">
+            {{#if this.kommentiert}}
+              <button class="btn btn-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-ellipsis-v"></i>
+              </button>
+            {{/if}}
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#" data-bs-toggle="collapse" data-bs-target="#bewertungFormBearbeiten{{this.kommentar_id}}"><i class="fas fa-edit"></i> Bearbeiten</a></li>
+                <li><a class="dropdown-item text-danger" href="/delete/kommentar/{{rezeptinf.rezept_id}}/{{this.kommentar_id}}/"><i class="fas fa-trash"></i> Löschen</a></li>
+              </ul>
+            </div>
+
+            <div class="collapse mt-3" id="bewertungFormBearbeiten{{this.kommentar_id}}">
+              <div class="card card-body">
+                <form action="/updatekommentar/{{rezeptinf.rezept_id}}/{{this.kommentar_id}}" method="POST">
+                  <!-- Kommentar-Feld -->
+                  <label for="kommentar" class="form-label mt-2">Kommentar:</label>
+                  <textarea id="kommentar2" name="kommentar" class="form-control" rows="3" placeholder="Ihr Kommentar..." required></textarea>
+
+                  <!-- Absenden-Button -->
+                  <button type="submit" class="btn btn-success mt-3"><i class="fas fa-paper-plane"></i> Absenden</button>
+
+                  <!-- Abbruch-Button -->
+                  <a href="{{this.rezept_id}}" class="btn btn-danger mt-3">
+                    <i class="fas fa-times" ></i> Abbrechen
+                  </a>
+
+                </form>
+              </div>
+            </div>
+
+          </div>
+          {{#if this.bewertet}}
+          <p class="text-warning">&#973{{this.bewertung1}};&#973{{this.bewertung2}};&#973{{this.bewertung3}};&#973{{this.bewertung4}};&#973{{this.bewertung5}}; ({{this.bewertung}}/5)</p>
+          {{/if}}
+          <p>{{this.text}}</p>
+        </div>
+        {{/each}}
+        <!-- Another Review Card -->
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</div>
+</body>
+<br>
+<br><br><br><br><br>
+<hr>
+<div class="green-section" style=" background-color: rgb(171, 232, 171);color: rgb(6, 6, 6);padding: 20px;height: 20vh;">
+  <br><br>
+  <h6>  team 24  </h6>
+  <details>
+    <summary>Copyright</summary>
+    <p>&copy;2025 designed by Clint und Ndaurial all rights reserved</p>
+  </details>
+</div>
+</html>

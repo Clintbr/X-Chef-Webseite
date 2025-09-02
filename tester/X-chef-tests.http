@@ -1,0 +1,290 @@
+### GET request to loginseite der Anwendung
+GET http://localhost:8888/Xchef
+
+### POST Anfrage zur Registrierung mit gültigen Anmeldedaten mit Formular-Daten (x-www-form-urlencoded)
+// positivtest: erstmalige anmeldung
+POST http://localhost:8888/signUp
+Content-Type: application/x-www-form-urlencoded
+
+vorname=Maxia&nachname=Mustermanni&nutzername=maxmusterman&email=max.mustermanni@example.com&password=p
+
+### POST Anfrage zur Registrierung mit bereits benutzten Anmeldedaten mit Formular-Daten (x-www-form-urlencoded)
+//negativtest: zweite anmeldung mit denselben Daten
+POST http://localhost:8888/signUp
+Content-Type: application/x-www-form-urlencoded
+
+vorname=Maxia&nachname=Mustermanni&nutzername=maxmusterman&email=max.mustermanni@example.com&password=p
+
+### POST Anfrage Anmeldung mit gültigen Daten
+//negativtest: zweite anmeldung mit denselben Daten
+POST http://localhost:8888/signIn
+Content-Type: application/x-www-form-urlencoded
+
+username=ee&password=e
+
+### POST Anfrage Anmeldung mit ungültigen Daten
+//negativtest: zweite anmeldung mit denselben Daten
+POST http://localhost:8888/signUp
+Content-Type: application/x-www-form-urlencoded
+
+vorname=Maxi&nachname=Mustermanni&nutzername=maxmustermanni&email=max.mustermanni@example.com&password=pa
+
+###Als eingellogt die Webseite eintreten
+GET /Xchef HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+###2. GET /Xchef/:seite
+### Positiver Testfall: Zugriff auf die Startseite, wenn der Benutzer eingeloggt ist.
+GET /Xchef/startseite HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall:Zugriff auf eine nicht existierende Seite.
+GET /Xchef/falscheseite HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+### GET /profil
+###Positiver Testfall:Zugriff auf das Profil eines eingeloggten Benutzers.
+GET /profil HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall Beschreibung: Zugriff auf das Profil ohne eingeloggt zu sein.
+GET /profil HTTP/1.1
+Host: localhost:8888
+
+###GET /favoritenleeren/:userid
+###Positiver Testfall:Löschen aller Favoriten eines Benutzers.
+GET /favoritenleeren/1 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall:Löschen der Favoriten eines nicht existierenden Benutzers.
+GET /favoritenleeren/999 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+### GET /einkauflisteleeren/:userid
+###Positiver Testfall:Löschen der Einkaufsliste eines Benutzers.
+GET /einkauflisteleeren/1 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall:Löschen der Einkaufsliste eines nicht existierenden Benutzers.
+GET /einkauflisteleeren/999 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###GET /einkaufliste/:nutzer_id
+###Positiver Testfall:Rezept in die Einkaufsliste eines Benutzers schicken.
+GET /einkaufliste/1 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall:Rezept in die Einkaufsliste eines nicht existierenden Benutzers
+GET /einkaufliste/999 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###GET /deleteeinkaufliste/:rezept_id
+###Positiver Testfall:
+#
+#    Beschreibung: Löschen eines Rezepts aus der Einkaufsliste.
+GET /deleteeinkaufliste/1 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall:
+#
+#    Beschreibung: Löschen eines nicht existierenden Rezepts aus der Einkaufsliste.
+GET /deleteeinkaufliste/999 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###GET /logout
+###Positiver Testfall:
+#
+#    Beschreibung: Ausloggen eines eingeloggten Benutzers.
+GET /logout HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###GET /favoriten/:rezept_id
+###Positiver Testfall:
+#
+#    Beschreibung: Hinzufügen eines Rezepts zu den Favoriten.
+GET /favoriten/1 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall:
+#
+#    Beschreibung: Hinzufügen eines nicht existierenden Rezepts zu den Favoriten.
+GET /favoriten/999 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###GET /getrezepterstellen
+###Positiver Testfall:
+#
+#    Beschreibung: Zugriff auf die Rezepterstellungsseite.
+GET /getrezepterstellen HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###GET /rezepte/:id
+###Positiver Testfall:
+#
+#    Beschreibung: Zugriff auf ein bestimmtes Rezept.
+GET /rezepte/1 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall:
+#
+#    Beschreibung: Zugriff auf ein nicht existierendes Rezept.
+GET /rezepte/999 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###GET /deletefavoriten/:rezept_id
+###Positiver Testfall:
+#
+#    Beschreibung: Löschen eines Rezepts aus den Favoriten.
+GET /deletefavoriten/1 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall:
+#
+#    Beschreibung: Löschen eines nicht existierenden Rezepts aus den Favoriten.
+GET /deletefavoriten/999 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###GET /delete/:element/:rezept_id/:element_id
+###Positiver Testfall:
+#
+#    Beschreibung: Löschen eines Elements (z.B. Kommentar oder Bewertung) eines Rezepts.
+GET /delete/kommentar/1/1 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall:
+#
+#    Beschreibung: Löschen eines nicht existierenden Elements.
+GET /delete/kommentar/1/999 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###GET /deletebewertung/:rezept_id
+###Positiver Testfall:
+#
+#    Beschreibung: Löschen einer Bewertung eines Rezepts.
+GET /deletebewertung/1 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###Negativer Testfall:
+#
+#    Beschreibung: Löschen einer nicht existierenden Bewertung.
+
+GET /deletebewertung/999 HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###GET /deleteAccount
+###Positiver Testfall:
+#
+#    Beschreibung: Löschen des Benutzerkontos.
+GET /deleteAccount HTTP/1.1
+Host: localhost:8888
+Cookie: JSESSIONID=valid_session_id
+
+###POST /updatekommentar/:rezept_id/:kommentar_id
+###Positiver Testfall:
+#
+#    Beschreibung: Aktualisieren eines Kommentars.
+POST /updatekommentar/1/1 HTTP/1.1
+Host: localhost:8888
+Content-Type: application/x-www-form-urlencoded
+Cookie: JSESSIONID=valid_session_id
+
+kommentar=Neuer Kommentar
+
+###Negativer Testfall:
+#
+#    Beschreibung: Aktualisieren eines nicht existierenden Kommentars.
+
+POST /updatekommentar/1/999 HTTP/1.1
+Host: localhost:8888
+Content-Type: application/x-www-form-urlencoded
+Cookie: JSESSIONID=valid_session_id
+
+kommentar=Neuer Kommentar
+
+###POST /kommentieren/:rezept_id
+###Positiver Testfall:
+#
+#    Beschreibung: Hinzufügen eines Kommentars zu einem Rezept.
+POST /kommentieren/1 HTTP/1.1
+Host: localhost:8888
+Content-Type: application/x-www-form-urlencoded
+Cookie: JSESSIONID=valid_session_id
+
+kommentar=Neuer Kommentar
+
+###Negativer Testfall:
+#
+#    Beschreibung: Hinzufügen eines Kommentars zu einem nicht existierenden Rezept.
+POST /kommentieren/999 HTTP/1.1
+Host: localhost:8888
+Content-Type: application/x-www-form-urlencoded
+Cookie: JSESSIONID=valid_session_id
+
+kommentar=Neuer Kommentar
+
+### POST /bewerten/:rezept_id
+### Positiver Testfall:
+#
+#    Beschreibung: Bewerten eines Rezepts.
+
+POST /bewerten/1 HTTP/1.1
+Host: localhost:8888
+Content-Type: application/x-www-form-urlencoded
+Cookie: JSESSIONID=valid_session_id
+
+bewertung=5
+
+###Negativer Testfall:
+#
+#    Beschreibung: Bewerten eines nicht existierenden Rezepts.
+POST /bewerten/999 HTTP/1.1
+Host: localhost:8888
+Content-Type: application/x-www-form-urlencoded
+Cookie: JSESSIONID=valid_session_id
+
+bewertung=5
+
+###Positiver Testfall:
+#
+#    Beschreibung: Aktualisieren eines Rezepts (z.B. Typ oder Zutaten).
+POST /updaterezepte/typ/1 HTTP/1.1
+Host: localhost:8888
+Content-Type: application/x-www-form-urlencoded
+Cookie: JSESSIONID=valid_session_id
+
+typ1=Vegetarisch&typ2=Hauptspeise
+
+###Negativer Testfall:
+#
+#    Beschreibung: Aktualisieren eines nicht existierenden Rezepts.
+POST /updaterezepte/typ/999 HTTP/1.1
+Host: localhost:8888
+Content-Type: application/x-www-form-urlencoded
+Cookie: JSESSIONID=valid_session_id
+
+typ1=Vegetarisch&typ2=Hauptspeise
+
+
